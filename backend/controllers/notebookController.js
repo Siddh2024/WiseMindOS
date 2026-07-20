@@ -67,10 +67,9 @@ export const createNotebook = async (req, res, next) => {
     res.json({ success: true, notebook });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
-
 
 // ➤ Get all notebooks of user
 export const getNotebooks = async (req, res, next) => {
@@ -84,9 +83,10 @@ export const getNotebooks = async (req, res, next) => {
     res.json({ success: true, notebooks });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
+
 
 // ➤ Update Notebook Name
 export const updateNotebook = async (req, res, next) => {
@@ -122,7 +122,7 @@ export const updateNotebook = async (req, res, next) => {
     res.json({ success: true, notebook });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
 
@@ -154,6 +154,6 @@ export const deleteNotebook = async (req, res, next) => {
     res.json({ success: true, notebooks });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };

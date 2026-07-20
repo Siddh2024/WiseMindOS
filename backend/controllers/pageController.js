@@ -62,7 +62,7 @@ export const createPage = async (req, res, next) => {
     res.json({ success: true, page });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
 
@@ -80,7 +80,7 @@ export const getPages = async (req, res, next) => {
     res.json({ success: true, pages });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
 
@@ -119,7 +119,7 @@ export const updatePage = async (req, res, next) => {
     res.json({ success: true, page });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
 
@@ -158,6 +158,6 @@ export const deletePage = async (req, res, next) => {
     res.json({ success: true, pages });
 
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    next(error);
   }
 };
